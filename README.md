@@ -4,6 +4,7 @@
 
 **Las prácticas de un curso de arquitectura de software con C#, convertidas en un hub interactivo con un tutor de IA.**
 
+[![CI](https://github.com/zemogc/Carpeta_Arqui1/actions/workflows/ci.yml/badge.svg)](https://github.com/zemogc/Carpeta_Arqui1/actions/workflows/ci.yml)
 ![.NET 10](https://img.shields.io/badge/.NET-10_LTS-512BD4?logo=dotnet&logoColor=white)
 ![C# 14](https://img.shields.io/badge/C%23-14-239120?logo=csharp&logoColor=white)
 ![Blazor](https://img.shields.io/badge/Blazor-Interactive_Server-7c6cff)

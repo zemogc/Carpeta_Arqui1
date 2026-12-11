@@ -10,6 +10,10 @@ public class LabsTests
 {
     private static readonly LabJob[] Jobs = [new("A", 300), new("B", 200), new("C", 250)];
 
+    // Task.Delay puede terminar ~1 ms antes de lo pedido según el Stopwatch (granularidad del temporizador
+    // del sistema): sin margen, «>= 750» y «>= 300» fallaban de vez en cuando con 749,8 o 298,9 ms.
+    private const double TimerToleranceMs = 5;
+
     [Fact]
     public async Task Secuencial_tarda_la_suma_de_las_duraciones()
     {
@@ -17,7 +21,7 @@ public class LabsTests
 
         var elapsed = await ConcurrencyLab.RunSequentialAsync(progress);
 
-        Assert.True(elapsed >= 750, $"Tardó {elapsed} ms");
+        Assert.True(elapsed >= 750 - TimerToleranceMs, $"Tardó {elapsed} ms");
         Assert.All(progress, p => Assert.True(p.Done));
         // Cada tarea empieza cuando terminó la anterior.
         Assert.True(progress[1].StartedAtMs >= progress[0].FinishedAtMs);
@@ -30,7 +34,7 @@ public class LabsTests
 
         var elapsed = await ConcurrencyLab.RunConcurrentAsync(progress);
 
-        Assert.InRange(elapsed, 300, 700);
+        Assert.InRange(elapsed, 300 - TimerToleranceMs, 700);
         // Todas arrancan antes de que termine la más corta.
         Assert.All(progress, p => Assert.True(p.StartedAtMs < progress.Min(x => x.FinishedAtMs)));
     }

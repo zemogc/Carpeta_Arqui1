@@ -162,7 +162,10 @@
         if (answer.Length > 0)
             turns.Add(new ChatTurn(ChatRole.Assistant, answer));
         else if (error is not null)
+        {
             turns.RemoveAt(turns.Count - 1); // para que el historial siga alternando usuario/asistente
+            draft = question; // la pregunta vuelve al cuadro para reintentar sin escribirla otra vez
+        }
 
         streaming = null;
         cts.Dispose();

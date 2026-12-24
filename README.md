@@ -31,11 +31,12 @@ Requisito: [SDK de .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0).
 ```bash
 git clone https://github.com/zemogc/Carpeta_Arqui1.git
 cd Carpeta_Arqui1
-dotnet build Arqui1.slnx
 dotnet run --project Arqui1.Hub
 ```
 
-Abre <http://localhost:5118>.
+Abre <http://localhost:5118>. `dotnet run` compila solo los proyectos que usa el hub, así que funciona en Windows, Linux y macOS.
+
+Para compilar la solución completa usa `dotnet build Arqui1.slnx` en Windows: en Linux y macOS falla en `WPFApp` (error `NETSDK1100`), porque una app WPF solo se compila para Windows.
 
 ### Activar el Tutor IA (opcional)
 
